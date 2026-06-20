@@ -1,4 +1,5 @@
 import pandas as pd
+import matplotlib.pyplot as plt
 
 df=pd.read_csv(
     "data/raw/streaming.csv"
@@ -430,4 +431,369 @@ tabela_assinatura=pd.DataFrame({
 })
 print("\n TABELA DE DISTRIBUIÇÃO DO TEMPO DE ASSINATURA:\n")
 print(tabela_assinatura.to_string(index=False))
+
+#começando a fazer os graficos representativos dos resultados das variaveis
+
+# ===================================
+# GRAFICO DE GENERO
+# ===================================
+print("\n INTERPRETAÇÃO ESTATÍSTICA:\n")
+
+
+frequencia_genero=df["Gender"].value_counts()
+plt.figure(figsize=(8,5))
+#quero uma figura para desenhar
+#criando as barras
+barras=plt.bar(
+    frequencia_genero.index,
+    frequencia_genero.values,
+    width=0.4,
+    color="steelblue"
+)
+for barra in barras:
+    altura=barra.get_height()
+    plt.text(
+        barra.get_x()+ barra.get_width()/2,
+        altura,
+        f"{int(altura)}",
+        ha="center",
+        va="bottom"
+    )
+#titulo 
+plt.title(
+    "Distribuição de clientes por Gênero"
+)
+
+
+#eixo x
+plt.xlabel("Gênero")
+
+#eixo y
+plt.ylabel("Quantidade de clientes")
+
+plt.savefig(
+    "graficos/grafico_genero.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+
+print("A distribuição dos clientes por genero apresenta comportamento bastante equilibrado entre as categorias analisadas.\n As proporções observadas são semelhantes, indicando que não existe predominancia significativa de um unico genero na base de clientes.\n Esse resultado sugere que a plataforma atende de forma relativamente homogenea os diferentes grupos representados no conjunto de dados.\n A ausencia de forte concentração em uma unica categoria contribui para analises mais representativas e reduz possiveis vieses relacionados a composição da amostra.\n")
+
+# ============================
+# GRAFICO DE REGIAO 
+# ============================
+
+frequencia_regiao=(
+    df["Region"].value_counts()
+)
+plt.figure(figsize=(8,5))
+barras=plt.bar(
+    frequencia_regiao.index,
+    frequencia_regiao.values,
+    width=0.5,
+    color="steelblue"
+)
+for barra in barras:
+    altura=barra.get_height()
+    plt.text(
+        barra.get_x()+barra.get_width()/2,
+        altura,
+        f"{int(altura)}",
+        ha="center",
+        va="bottom"
+    )
+plt.title(
+    "Distribuição de clientes por regiao"
+)
+plt.xlabel("Região")
+plt.ylabel("Quantidade de clientes")
+plt.savefig(
+    "graficos/grafico_regiao.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+
+print("A distribuição dos clientes entre as regioes apresenta comportamento relativamente equilibrado.\n Embora existam pequenas diferenças entre as categorias,nenhuma regiao concentra uma parcela excessivamente superior da base analisada.\n Esse resultado sugere que a plataforma possui presença distribuida entre as diferentes regioes atendidas.\n A ausencia de forte concentração regional indica que o comportamento observado no conjunto de dados nao esta associado predominantemente a uma unica localizacao geografica.\n ")
+
+#==============================
+# GRAFICO DE PAYMENT_METHOD
+# =============================
+
+frequencia_pagamento=(
+    df["Payment_Method"].value_counts()
+)
+plt.figure(figsize=(8,5))
+barras=plt.bar(
+    frequencia_pagamento.index,
+    frequencia_pagamento.values,
+    width=0.5,
+    color="steelblue"
+)
+for barra in barras:
+    altura=barra.get_height()
+    plt.text(
+        barra.get_x()+barra.get_width()/2,
+        altura,
+        f"{int(altura)}",
+        ha="center",
+        va="bottom"
+    )
+plt.title(
+    "Distribuição dos Métodos de pagamento"
+)
+plt.xlabel(
+    "Método de pagamento"
+)
+plt.ylabel(
+    "Quantidade de clientes"
+)
+plt.savefig(
+    "graficos/grafico_payment_method.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+
+print("A distribuicao dos metodos de pagamentos apresenta comportamento bastante equilibrado entre as categorias analisadas.\n O método Debit Card possui a maior frequencia,com 1697 clientes (33,94%),seguido por PayPal com 1673 clientes (33,46%) e credit card com 1630 clientes (32,60%).\n As diferenças observadas são pequenas,indicando que não existe dependencia significativa de um unico metodo de pagamento por parte dos clientes.\n Esse resultado sugere diversidade nas preferencias de pagamento e reduz o risco operacional associado a concentração em um unico metodo.\n ")
+
+# ===================================
+#  GRÁFICO DE CHURN
+# ===================================
+
+frequencia_churn=(
+    df["Churned"].value_counts().sort_index()
+)
+plt.figure(figsize=(8,5))
+rotulos=[
+        "Permaneceu",
+        "Cancelou"
+    ]
+barras = plt.bar(
+    rotulos,
+    frequencia_churn.values,
+    width=0.5,
+    color="steelblue"
+)
+
+for barra in barras:
+    altura=barra.get_height()
+    
+    plt.text(
+        barra.get_x()+barra.get_width()/2,
+        altura,
+        f"{int(altura)}",
+        ha="center",
+        va="bottom"
+    )
+plt.title(
+"Distribuição de cancelamentos"
+    )
+plt.xlabel(
+        "Situação do cliente"
+    )
+plt.ylabel(
+        "Quantidade de Clientes"
+    )
+plt.savefig(
+        "graficos/grafico_churn.png",
+        dpi=300,
+        bbox_inches="tight"
+    )
+    
+
+print(
+    "A análise do churn indica que a maioria dos clientes permanece na plataforma.Dos 5000 clientes analisados,2760 permaneceram ativos, representando 55,2% da base.\n Por outro lado,2240 clientes cancelaram o serviço,correspondendo a 44,8% do total.\n Apesar da predominancia de clientes ativos,a taxa de cancelamento observada é elevada e merece atenção,uma vez que se aproxima da metade da base analisada.\n"
+)
+
+# ==============================
+# GRAFICO DE FAIXA_ETARIA
+# ==============================
+
+frequencia_faixa_etaria=(
+    df["Faixa_Etaria"].value_counts().sort_index()
+)
+plt.figure(figsize=(8,5))
+barras=plt.bar(
+    frequencia_faixa_etaria.index,
+    frequencia_faixa_etaria.values,
+    width=0.5,
+    color="steelblue"
+)
+for barra in barras:
+    altura=barra.get_height()
+    plt.text(
+        barra.get_x()+barra.get_width()/2,
+        altura,
+        f"{int(altura)}",
+        ha="center",
+        va="bottom"
+    )
+plt.title(
+    "Distribuição por faixa etaria"
+)
+plt.xlabel(
+    "Faixa etária"
+)
+plt.ylabel(
+    "Quantidade de clientes"
+)
+plt.savefig(
+    "graficos/grafico_faixa_etaria.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+print("Existe uma leve predominancia de clientes entre 18 a 29  anos. Mas as demais faixas etárias apresentam distribuição bastante equilibrada.\n As demais faixas etárias apresentam participações muito próximas entre si,todas em torno de 19%.\n Esse resultado sugere que a plataforma atende clientes de diferentes idades,sem concentração excessiva em um unico grupo etário.")
+
+# =============================
+# GRAFICO DE SATISFAÇAO
+# =============================
+
+frequencia_satisfação=(
+    df["Faixa_Satisfacao"].value_counts()
+)
+plt.figure(figsize=(8,5))
+barras=plt.bar(
+    frequencia_satisfacao.index,
+    frequencia_satisfacao.values,
+    width=0.5,
+    color="steelblue"
+)
+for barra in barras:
+    altura=barra.get_height()
+    plt.text(
+        barra.get_x()+barra.get_width()/2,
+        altura,
+        f"{int(altura)}",
+        ha="center",
+        va="bottom"
+    )
+plt.title(
+    "Distribuição do nivel de satisfacao"
+)
+plt.xlabel(
+    "Faixa de satisfacao"
+)
+plt.ylabel(
+    "Quantidade de clientes"
+)
+plt.savefig(
+    "graficos/grafico_satisfacao.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+
+print("A maior parcela dos clientes encontra-se na faixa de satisfação média,representando aproximadamente 41% da base analisada.\n As categorias de baixa e alta satisfação apresentam participações semelhantes, correspondendo a 28,8% e 30,2% dos clientes,respectivamente.\n Esse resutado sugere que a maior parte dos usuarios possui percepção intermediaria sobre o serviço,sem predominancia expressiva de avaliações extremamente positivas ou extremamente negativas.")
+
+# =========================
+# GRAFICO DE FAIXA_GASTO
+# =========================
+
+frequencia_gasto=(
+    df["Faixa_gasto"].value_counts().reindex(
+        ["Baixo","Medio","Alto"]
+    )
+)
+plt.figure(figsize=(8,5))
+
+barras=plt.bar(
+    frequencia_gasto.index,
+    frequencia_gasto.values,
+    width=0.5,
+    color="steelblue"
+)
+
+plt.bar_label(
+    barras,
+    padding=3,
+    fontsize=10
+)
+
+plt.title(
+    "Distribuição dos gastos mensais"
+)
+plt.xlabel(
+    "Faixa de gasto"
+)
+plt.ylabel(
+    "Quantidade de clientes"
+)
+plt.ylim(
+    0,
+    frequencia_gasto.max()*1.10
+)
+plt.savefig(
+    "graficos/grafico_faixa_gasto.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+
+print("A distribuição dos gastos mensais apresenta forte concentração na faixa intermediaria.\n Aproximadamente 88,4% dos clientes possuem gasto mensal entre R$ 30 a R$ 60. \n Os grupos de baixo e alto gasto representam parcelas menores da base analisada.\n Clientes de baixo gasto representam 3,46%, enquanto clientes de alto gasto representam 8,14% do total. \n Esse resultadoo sugere um comportamento de consumo relativamente homogeneo entre os usuarios analisados.\n")
+
+# ==================================
+# GRAFICO DE FREQUENCIA_ASSINATURA
+# ==================================
+
+frequencia_assinatura=(
+    df["Faixa_Assinatura"].value_counts().reindex(
+        [
+            "Recente",
+            "Intermediario",
+            "Antigo",
+            "Muito Antigo"
+        ]
+    )
+)
+
+plt.figure(figsize=(8,5))
+barras=plt.bar(
+    frequencia_assinatura.index,
+    frequencia_assinatura.values,
+    width=0.5,
+    color="steelblue"
+)
+plt.bar_label(
+    barras,
+    padding=3,
+    fontsize=10
+)
+plt.title(
+    "Distribuição do tempo de assinatura"
+)
+plt.xlabel(
+    "Faixa de assinatura"
+)
+plt.ylabel(
+    "Quantidade de clientes"
+)
+plt.ylim(
+    0,
+    frequencia_assinatura.max()*1.19
+)
+plt.savefig(
+    "graficos/grafico_faixa_assinatura.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+
+print("A distribuição do tempo de assinatura apresenta concentração na faixa de clientes muito antigos.\n A categoria 'Muito Antigo' representa aproximadamente 38% da base analisada, sendo a faixa muito frequente.\n As categorias Recente,Intermediario e Antigo apresentam proporções bastante semelhantes, proximas de 20% cada. \n Esse resultado sugere uma capacidade relevante de retenção de clientes ao longo do tempo.\n A elevada participação de assinantes com  longo periodo de permanencia indica a existencia de uma parcela consolidada de usuarios na plataforma.\n  ")
+
+plt.show()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
