@@ -776,7 +776,211 @@ plt.savefig(
 
 print("A distribuição do tempo de assinatura apresenta concentração na faixa de clientes muito antigos.\n A categoria 'Muito Antigo' representa aproximadamente 38% da base analisada, sendo a faixa muito frequente.\n As categorias Recente,Intermediario e Antigo apresentam proporções bastante semelhantes, proximas de 20% cada. \n Esse resultado sugere uma capacidade relevante de retenção de clientes ao longo do tempo.\n A elevada participação de assinantes com  longo periodo de permanencia indica a existencia de uma parcela consolidada de usuarios na plataforma.\n  ")
 
+#como fazer as perguntas certas de duplas de variavais para analise bivariada
+
+#analise univariada mostra como os dados sao,analise bivariada como os dados se relacionam
+
+#a branch vai entregar quais caracteristicas estao associadas ao cancelamento?
+
+#1-churn X faixa_satisfacao
+#clientes insatisfeitos cancelam mais?
+#2-churn X faixa_gasto
+#quem gasta mais permanece mais tempo ou quem gasta pouco cancela mais?
+#3-churn X faixa_assinatura
+#clientes antigos cancelam menos?
+#4-churn X faixa_etaria
+#existe alguma faixa etaria que cancela mais?
+#5-ranking dos fatores
+#qual variavel apresentou maior associacao com o churn
+
+#CRIAÇÃO DE TABELAS CRUZADAS
+
+#obetivo da branch é identificar quais caracteristicas dos clientes estao mais associadas ao churn.a variavel alvo sera o churned que sera o centro de toda analise
+
+#CHURN X FAIXA_SATISFACAO
+#CHURN X FAIXA_GASTO
+#CHRUN X FAIXA_ASSINATURA
+#CHRUN X FAIXA_ETARIA
+
+
+
+#CHURN X  FAIXA_SATISFACAO
+#O QUE ESTA ASSOCIADO AO CANCELAMENTO
+#CLIENTES INSATISFEITOS CANCELAM MAIS?
+
+print("\nTABELA CRUZADA: SATISFACAO X CHURN\n")
+
+tabela_satisfacao_churn = pd.crosstab(
+    df["Faixa_Satisfacao"],
+    df["Churned"]
+)
+
+# Renomeando as colunas para melhorar a leitura
+tabela_satisfacao_churn.columns = [
+    "Permaneceu",
+    "Cancelou"
+]
+
+print(tabela_satisfacao_churn)
+
+# --------------------------------------------------
+
+# OBS:
+# A frequência absoluta sozinha pode enganar.
+# Precisamos analisar os percentuais dentro de cada faixa.
+
+print("\nPERCENTUAL DE CHURN POR FAIXA DE SATISFACAO:\n")
+
+percentual_satisfacao_churn = pd.crosstab(
+    df["Faixa_Satisfacao"],
+    df["Churned"],
+    normalize="index"
+) * 100
+
+# Renomeando as colunas
+percentual_satisfacao_churn.columns = [
+    "Permaneceu",
+    "Cancelou"
+]
+
+print(
+    percentual_satisfacao_churn.round(2)
+)
+
+# --------------------------------------------------
+
+print("\nINTERPRETACAO ESTATISTICA:\n")
+
+print(
+    "A analise evidencia forte associacao entre satisfacao e cancelamento do servico.\n"
+    "Clientes classificados com baixa satisfacao apresentaram taxa de churn de 100%, indicando que todos os usuarios desse grupo cancelaram a plataforma.\n"
+    "Nas faixas de satisfacao media e alta, aproximadamente 77% dos clientes permaneceram ativos, enquanto cerca de 23% cancelaram o servico.\n"
+    "Os resultados sugerem que a satisfacao do cliente exerce influencia direta sobre a retencao, sendo um dos fatores mais relevantes para o churn observado na base analisada."
+)
+
+# TEMPORARIO
+# Remover quando formos continuar o projeto
+#CRIACAO DO GRAFICO CHURN XFAIXA_SATISFACAO
+
+ax = percentual_satisfacao_churn.plot(
+    kind="bar",
+    figsize=(8,5),
+    width=0.7
+)
+for container in ax.containers:
+    ax.bar_label(
+        container,
+        fmt="%.1f%%",
+        padding=3
+    )
+plt.title(
+    "Churn por faixa de satisfacao"
+)
+plt.ylabel(
+    "Percentual (%)"
+)
+plt.legend(
+    title="Situacao"
+)
+plt.tight_layout()
+plt.savefig(
+    "graficos/grafico_churn_satisfacao.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+
+print("A satisfação do cliente apresenta forte relação com o cancelamento do serviço.\n Clientes com baixa satisfação possuem probabilidade extremamente elevada de churn, enquanto clientes com satisfação media e alta apresentam taxas de permanencia proximas de 77%.\n")
+
+#CHRUN X FAIXA_GASTO 
+#CLIENTES QUE GASTAM MAIS DINHEIRO SAO MAIS FIEIS OUUU CLIENTES QUE GASTAM MAIS TAMBEM CANCELAM?
+
+print("\n TABELA CRUZADA: GASTO X CHURN\n")
+
+tabela_gasto_churn=pd.crosstab(
+    df["Faixa_gasto"],
+    df["Churned"]
+)
+tabela_gasto_churn.columns=[
+    "Permaneceu",
+    "Cancelou"
+]
+print(tabela_gasto_churn)
+
+print("\nPERCENTUAL DE CHURN POR FAIXA DE GASTO:\n")
+
+percentual_gasto_churn = pd.crosstab(
+    df["Faixa_gasto"],
+    df["Churned"],
+    normalize="index"
+) * 100
+
+percentual_gasto_churn.columns = [
+    "Permaneceu",
+    "Cancelou"
+]
+
+print(
+    percentual_gasto_churn.round(2)
+)
+
+ax=percentual_gasto_churn.plot(
+    kind="bar",
+    figsize=(8,5),
+    width=0.7
+)
+# ========================================
+# GRAFICO : CHURN POR FAIXA DE GASTO
+# ========================================
+for container in ax.containers:
+    labels = [
+        f"{barra.get_height():.1f}%"
+        for barra in container
+    ]
+
+    ax.bar_label(
+        container,
+        labels=labels,
+        padding=3,
+        fontsize=10
+    )
+plt.title(
+     "Churn por Faixa de Gasto"
+ )
+plt.xlabel(
+    "Faixa de Gasto"
+)
+plt.ylabel(
+    "Percentual (%)"
+)
+plt.legend(
+    title="Situacao do Cliente"
+)
+plt.tight_layout()
+plt.savefig(
+    "graficos/grafico_churn_gasto.png",
+    dpi=300,
+    bbox_inches="tight"
+)
 plt.show()
+#o nivel de gasto do cliente influencia a probabilidade de ele cancelar a assinatura?
+
+#CHURN X FAIXA_ASSINATURA
+#CLIENTES ANTIGOS SAO MAIS FIEIS?
+#se o tempo de permanencia do cliente na plataforma esta associado ao cancelamento. essa costuma ser uma das analises mais relevantes em estudos de retenção de clientes.
+
+#CHURN X REGIAO
+#EXISTE ALGUMA REGIAO COM MAIS CANCELAMENTO
+
+
+
+#CHURN X METODO DE PAGAMENTO
+#ALGUM METODO DE PAGAMENTO ESTA ASSOCIADO A MAIS CANCELAMENTOS?
+
+
+
+
+plt.show()
+exit()
 
 
 
