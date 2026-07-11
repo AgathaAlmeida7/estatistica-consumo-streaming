@@ -776,31 +776,6 @@ plt.savefig(
 
 print("A distribuição do tempo de assinatura apresenta concentração na faixa de clientes muito antigos.\n A categoria 'Muito Antigo' representa aproximadamente 38% da base analisada, sendo a faixa muito frequente.\n As categorias Recente,Intermediario e Antigo apresentam proporções bastante semelhantes, proximas de 20% cada. \n Esse resultado sugere uma capacidade relevante de retenção de clientes ao longo do tempo.\n A elevada participação de assinantes com  longo periodo de permanencia indica a existencia de uma parcela consolidada de usuarios na plataforma.\n  ")
 
-#como fazer as perguntas certas de duplas de variavais para analise bivariada
-
-#analise univariada mostra como os dados sao,analise bivariada como os dados se relacionam
-
-#a branch vai entregar quais caracteristicas estao associadas ao cancelamento?
-
-#1-churn X faixa_satisfacao
-#clientes insatisfeitos cancelam mais?
-#2-churn X faixa_gasto
-#quem gasta mais permanece mais tempo ou quem gasta pouco cancela mais?
-#3-churn X faixa_assinatura
-#clientes antigos cancelam menos?
-#4-churn X faixa_etaria
-#existe alguma faixa etaria que cancela mais?
-#5-ranking dos fatores
-#qual variavel apresentou maior associacao com o churn
-
-#CRIAÇÃO DE TABELAS CRUZADAS
-
-#obetivo da branch é identificar quais caracteristicas dos clientes estao mais associadas ao churn.a variavel alvo sera o churned que sera o centro de toda analise
-
-#CHURN X FAIXA_SATISFACAO
-#CHURN X FAIXA_GASTO
-#CHRUN X FAIXA_ASSINATURA
-#CHRUN X FAIXA_ETARIA
 
 
 
@@ -1037,31 +1012,93 @@ plt.savefig(
 )
 
 
-
-
-
-
-
-
-
-
-#1-construir tabela cruzada
-#2-transformar em percentuais
-#3-interpretar
-#4-construir o grafico
-#5-salvar o grafico 
-#6-versionar git
-
-
 #CHURN X REGIAO
-#EXISTE ALGUMA REGIAO COM MAIS CANCELAMENTO
+#TABELA CRUZADA ESTÁ RESPONDENDO QUANTOS CLIENTES PERMANECERAM E QUANTOS CANCELARAM EM CADA REGIAO?
 
+print("\n TABELA CRUZADA: REGIAO X CHURN\n")
+
+tabela_regiao_churn = pd.crosstab(
+    df["Region"],
+    df["Churned"]
+)
+
+# Renomeando as colunas
+tabela_regiao_churn.columns = [
+    "Permaneceu",
+    "Cancelou"
+]
+
+print(tabela_regiao_churn)
+#a regiao onde o cliente mora influencia a  chance  de ele cancelar o serviço?
+#DENTRO DE CADA REGIAO, QUAL PERCENTUAL CANCELOU?
+
+print("\nPERCENTUAL DE CHURN POR REGIÃO:\n")
+
+percentual_regiao_churn = pd.crosstab(
+    df["Region"],
+    df["Churned"],
+    normalize="index"
+) * 100
+
+# Renomeando as colunas
+percentual_regiao_churn.columns = [
+    "Permaneceu",
+    "Cancelou"
+]
+
+print(percentual_regiao_churn.round(2))
+print("\n INTERPRETAÇÃO ESTATISTICA:\n")
+print("A analise mostra pequenas variações nas taxas de churn entre as diferentes regioes. A regiao North apresentou o maior percentual de cancelamento (47,06%),enquanto  a regiao East apresentou o menor (42,51%). Entretanto, a diferença entre as regioes foi de aproximadamente 4,5 pontos percentuais, indicando que a localização geografica dos clientes exerce pouca influencia sobre o comportamento de cancelamento quando comparada a outras variaveis analisadas,como satisfacao e faixa de gasto.\n")
+#CONSTRUÇÃO DO GRAFICO BIVARIADO
+plt.figure(figsize=(8,5))
+
+ax = percentual_regiao_churn.plot(
+    kind="bar",
+    width=0.7,
+    figsize=(8,5)
+)
+
+# Adicionando os percentuais nas barras
+for container in ax.containers:
+
+    labels = [
+        f"{barra.get_height():.1f}%"
+        for barra in container
+    ]
+
+    ax.bar_label(
+        container,
+        labels=labels,
+        padding=3,
+        fontsize=10
+    )
+
+plt.title(
+    "Churn por região"
+)
+
+plt.xlabel(
+    "Região"
+)
+
+plt.ylabel(
+    "Percentual (%)"
+)
+
+plt.legend(
+    title="Situação"
+)
+
+plt.tight_layout()
+
+plt.savefig(
+    "graficos/grafico_churn_regiao.png",
+    dpi=300,
+    bbox_inches="tight"
+)
 
 
 #CHURN X METODO DE PAGAMENTO
-#ALGUM METODO DE PAGAMENTO ESTA ASSOCIADO A MAIS CANCELAMENTOS?
-
-
 
 
 plt.show()
