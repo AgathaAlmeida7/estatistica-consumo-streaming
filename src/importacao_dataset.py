@@ -962,11 +962,96 @@ plt.savefig(
     bbox_inches="tight"
 )
 plt.show()
-#o nivel de gasto do cliente influencia a probabilidade de ele cancelar a assinatura?
+
 
 #CHURN X FAIXA_ASSINATURA
 #CLIENTES ANTIGOS SAO MAIS FIEIS?
-#se o tempo de permanencia do cliente na plataforma esta associado ao cancelamento. essa costuma ser uma das analises mais relevantes em estudos de retenção de clientes.
+print("\n TABELA CRUZADA: TEMPO DE ASSINATURA X CHURN\n")
+
+tabela_assinatura_churn=pd.crosstab(
+    df["Faixa_Assinatura"],
+    df["Churned"]
+)
+tabela_assinatura_churn.columns=[
+    "Permaneceu",
+    "Cancelou"
+]
+print(tabela_assinatura_churn)
+
+#CRIACAO DA TABELA PERCENTUA DE ASSINATURA X CHURN
+
+print("\n PERCENTUAL DE CHURN POR FAIXA DE ASSINATURA:\n")
+
+percentual_assinatura_churn=pd.crosstab(
+    df["Faixa_Assinatura"],
+    df["Churned"],
+    normalize="index"
+)*100
+
+#renomeando as colunas
+percentual_assinatura_churn.columns=[
+    "Permaneceu",
+    "Cancelou"
+]
+print(percentual_assinatura_churn.round(2))
+
+print("\n INTERPRETAÇÃO ESTATISTICA:\n")
+print(" A análise indica que o tempo de assinatura apresenta pouca influencia sobre o cancelamento dos clientes.\n  As taxas de churn permaneceram bastante semelhantes entre todas as faixas de tempo de permanencia na plataforma, variando entre 43,13% e 46,92%.\n Esse resultado sugere que clientes mais antigos nao apresentam,necessariamente, menor probabilidade de cancelar o serviço.\n Assim,nesta base de dados, o tempo de assinatura não se mostrou um fator determinante para explicar o churn.\n")
+
+#construcao do grafico
+plt.figure(figsize=(8,5))
+ax=percentual_assinatura_churn.plot(
+    kind="bar",
+    width=0.7,
+    figsize=(8,5)
+)
+#adicionando os percentuais nas barras
+for container in ax.containers:
+    labels=[
+        f"{barra.get_height():.1f}%"
+        for barra in container
+    ]
+    ax.bar_label(
+        container,
+        labels=labels,
+        padding=3,
+        fontsize=10
+    )
+plt.title(
+    "Churn por Faixa de Assinatura"
+)
+plt.xlabel(
+    "Faixa de Assinatura"
+)
+plt.ylabel(
+    "Percentual(%)"
+)
+plt.legend(
+    title="Situação"
+)
+plt.tight_layout()
+plt.savefig(
+    "graficos/grafico_churn_assinatura.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+
+
+
+
+
+
+
+
+
+
+#1-construir tabela cruzada
+#2-transformar em percentuais
+#3-interpretar
+#4-construir o grafico
+#5-salvar o grafico 
+#6-versionar git
+
 
 #CHURN X REGIAO
 #EXISTE ALGUMA REGIAO COM MAIS CANCELAMENTO
