@@ -776,7 +776,419 @@ plt.savefig(
 
 print("A distribuição do tempo de assinatura apresenta concentração na faixa de clientes muito antigos.\n A categoria 'Muito Antigo' representa aproximadamente 38% da base analisada, sendo a faixa muito frequente.\n As categorias Recente,Intermediario e Antigo apresentam proporções bastante semelhantes, proximas de 20% cada. \n Esse resultado sugere uma capacidade relevante de retenção de clientes ao longo do tempo.\n A elevada participação de assinantes com  longo periodo de permanencia indica a existencia de uma parcela consolidada de usuarios na plataforma.\n  ")
 
+
+
+
+#CHURN X  FAIXA_SATISFACAO
+#O QUE ESTA ASSOCIADO AO CANCELAMENTO
+#CLIENTES INSATISFEITOS CANCELAM MAIS?
+
+print("\nTABELA CRUZADA: SATISFACAO X CHURN\n")
+
+tabela_satisfacao_churn = pd.crosstab(
+    df["Faixa_Satisfacao"],
+    df["Churned"]
+)
+
+# Renomeando as colunas para melhorar a leitura
+tabela_satisfacao_churn.columns = [
+    "Permaneceu",
+    "Cancelou"
+]
+
+print(tabela_satisfacao_churn)
+
+# --------------------------------------------------
+
+# OBS:
+# A frequência absoluta sozinha pode enganar.
+# Precisamos analisar os percentuais dentro de cada faixa.
+
+print("\nPERCENTUAL DE CHURN POR FAIXA DE SATISFACAO:\n")
+
+percentual_satisfacao_churn = pd.crosstab(
+    df["Faixa_Satisfacao"],
+    df["Churned"],
+    normalize="index"
+) * 100
+
+# Renomeando as colunas
+percentual_satisfacao_churn.columns = [
+    "Permaneceu",
+    "Cancelou"
+]
+
+print(
+    percentual_satisfacao_churn.round(2)
+)
+
+# --------------------------------------------------
+
+print("\nINTERPRETACAO ESTATISTICA:\n")
+
+print(
+    "A analise evidencia forte associacao entre satisfacao e cancelamento do servico.\n"
+    "Clientes classificados com baixa satisfacao apresentaram taxa de churn de 100%, indicando que todos os usuarios desse grupo cancelaram a plataforma.\n"
+    "Nas faixas de satisfacao media e alta, aproximadamente 77% dos clientes permaneceram ativos, enquanto cerca de 23% cancelaram o servico.\n"
+    "Os resultados sugerem que a satisfacao do cliente exerce influencia direta sobre a retencao, sendo um dos fatores mais relevantes para o churn observado na base analisada."
+)
+
+# TEMPORARIO
+# Remover quando formos continuar o projeto
+#CRIACAO DO GRAFICO CHURN XFAIXA_SATISFACAO
+
+ax = percentual_satisfacao_churn.plot(
+    kind="bar",
+    figsize=(8,5),
+    width=0.7
+)
+for container in ax.containers:
+    ax.bar_label(
+        container,
+        fmt="%.1f%%",
+        padding=3
+    )
+plt.title(
+    "Churn por faixa de satisfacao"
+)
+plt.ylabel(
+    "Percentual (%)"
+)
+plt.legend(
+    title="Situacao"
+)
+plt.tight_layout()
+plt.savefig(
+    "graficos/grafico_churn_satisfacao.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+
+print("A satisfação do cliente apresenta forte relação com o cancelamento do serviço.\n Clientes com baixa satisfação possuem probabilidade extremamente elevada de churn, enquanto clientes com satisfação media e alta apresentam taxas de permanencia proximas de 77%.\n")
+
+#CHRUN X FAIXA_GASTO 
+#CLIENTES QUE GASTAM MAIS DINHEIRO SAO MAIS FIEIS OUUU CLIENTES QUE GASTAM MAIS TAMBEM CANCELAM?
+
+print("\n TABELA CRUZADA: GASTO X CHURN\n")
+
+tabela_gasto_churn=pd.crosstab(
+    df["Faixa_gasto"],
+    df["Churned"]
+)
+tabela_gasto_churn.columns=[
+    "Permaneceu",
+    "Cancelou"
+]
+print(tabela_gasto_churn)
+
+print("\nPERCENTUAL DE CHURN POR FAIXA DE GASTO:\n")
+
+percentual_gasto_churn = pd.crosstab(
+    df["Faixa_gasto"],
+    df["Churned"],
+    normalize="index"
+) * 100
+
+percentual_gasto_churn.columns = [
+    "Permaneceu",
+    "Cancelou"
+]
+
+print(
+    percentual_gasto_churn.round(2)
+)
+
+ax=percentual_gasto_churn.plot(
+    kind="bar",
+    figsize=(8,5),
+    width=0.7
+)
+# ========================================
+# GRAFICO : CHURN POR FAIXA DE GASTO
+# ========================================
+for container in ax.containers:
+    labels = [
+        f"{barra.get_height():.1f}%"
+        for barra in container
+    ]
+
+    ax.bar_label(
+        container,
+        labels=labels,
+        padding=3,
+        fontsize=10
+    )
+plt.title(
+     "Churn por Faixa de Gasto"
+ )
+plt.xlabel(
+    "Faixa de Gasto"
+)
+plt.ylabel(
+    "Percentual (%)"
+)
+plt.legend(
+    title="Situacao do Cliente"
+)
+plt.tight_layout()
+plt.savefig(
+    "graficos/grafico_churn_gasto.png",
+    dpi=300,
+    bbox_inches="tight"
+)
 plt.show()
+
+
+#CHURN X FAIXA_ASSINATURA
+#CLIENTES ANTIGOS SAO MAIS FIEIS?
+print("\n TABELA CRUZADA: TEMPO DE ASSINATURA X CHURN\n")
+
+tabela_assinatura_churn=pd.crosstab(
+    df["Faixa_Assinatura"],
+    df["Churned"]
+)
+tabela_assinatura_churn.columns=[
+    "Permaneceu",
+    "Cancelou"
+]
+print(tabela_assinatura_churn)
+
+#CRIACAO DA TABELA PERCENTUA DE ASSINATURA X CHURN
+
+print("\n PERCENTUAL DE CHURN POR FAIXA DE ASSINATURA:\n")
+
+percentual_assinatura_churn=pd.crosstab(
+    df["Faixa_Assinatura"],
+    df["Churned"],
+    normalize="index"
+)*100
+
+#renomeando as colunas
+percentual_assinatura_churn.columns=[
+    "Permaneceu",
+    "Cancelou"
+]
+print(percentual_assinatura_churn.round(2))
+
+print("\n INTERPRETAÇÃO ESTATISTICA:\n")
+print(" A análise indica que o tempo de assinatura apresenta pouca influencia sobre o cancelamento dos clientes.\n  As taxas de churn permaneceram bastante semelhantes entre todas as faixas de tempo de permanencia na plataforma, variando entre 43,13% e 46,92%.\n Esse resultado sugere que clientes mais antigos nao apresentam,necessariamente, menor probabilidade de cancelar o serviço.\n Assim,nesta base de dados, o tempo de assinatura não se mostrou um fator determinante para explicar o churn.\n")
+
+#construcao do grafico
+plt.figure(figsize=(8,5))
+ax=percentual_assinatura_churn.plot(
+    kind="bar",
+    width=0.7,
+    figsize=(8,5)
+)
+#adicionando os percentuais nas barras
+for container in ax.containers:
+    labels=[
+        f"{barra.get_height():.1f}%"
+        for barra in container
+    ]
+    ax.bar_label(
+        container,
+        labels=labels,
+        padding=3,
+        fontsize=10
+    )
+plt.title(
+    "Churn por Faixa de Assinatura"
+)
+plt.xlabel(
+    "Faixa de Assinatura"
+)
+plt.ylabel(
+    "Percentual(%)"
+)
+plt.legend(
+    title="Situação"
+)
+plt.tight_layout()
+plt.savefig(
+    "graficos/grafico_churn_assinatura.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+
+
+#CHURN X REGIAO
+#TABELA CRUZADA ESTÁ RESPONDENDO QUANTOS CLIENTES PERMANECERAM E QUANTOS CANCELARAM EM CADA REGIAO?
+
+print("\n TABELA CRUZADA: REGIAO X CHURN\n")
+
+tabela_regiao_churn = pd.crosstab(
+    df["Region"],
+    df["Churned"]
+)
+
+# Renomeando as colunas
+tabela_regiao_churn.columns = [
+    "Permaneceu",
+    "Cancelou"
+]
+
+print(tabela_regiao_churn)
+#a regiao onde o cliente mora influencia a  chance  de ele cancelar o serviço?
+#DENTRO DE CADA REGIAO, QUAL PERCENTUAL CANCELOU?
+
+print("\nPERCENTUAL DE CHURN POR REGIÃO:\n")
+
+percentual_regiao_churn = pd.crosstab(
+    df["Region"],
+    df["Churned"],
+    normalize="index"
+) * 100
+
+# Renomeando as colunas
+percentual_regiao_churn.columns = [
+    "Permaneceu",
+    "Cancelou"
+]
+
+print(percentual_regiao_churn.round(2))
+print("\n INTERPRETAÇÃO ESTATISTICA:\n")
+print("A analise mostra pequenas variações nas taxas de churn entre as diferentes regioes. A regiao North apresentou o maior percentual de cancelamento (47,06%),enquanto  a regiao East apresentou o menor (42,51%). Entretanto, a diferença entre as regioes foi de aproximadamente 4,5 pontos percentuais, indicando que a localização geografica dos clientes exerce pouca influencia sobre o comportamento de cancelamento quando comparada a outras variaveis analisadas,como satisfacao e faixa de gasto.\n")
+#CONSTRUÇÃO DO GRAFICO BIVARIADO
+plt.figure(figsize=(8,5))
+
+ax = percentual_regiao_churn.plot(
+    kind="bar",
+    width=0.7,
+    figsize=(8,5)
+)
+
+# Adicionando os percentuais nas barras
+for container in ax.containers:
+
+    labels = [
+        f"{barra.get_height():.1f}%"
+        for barra in container
+    ]
+
+    ax.bar_label(
+        container,
+        labels=labels,
+        padding=3,
+        fontsize=10
+    )
+
+plt.title(
+    "Churn por região"
+)
+
+plt.xlabel(
+    "Região"
+)
+
+plt.ylabel(
+    "Percentual (%)"
+)
+
+plt.legend(
+    title="Situação"
+)
+
+plt.tight_layout()
+
+plt.savefig(
+    "graficos/grafico_churn_regiao.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+
+
+#CHURN X METODO DE PAGAMENTO
+#O METODO DE PAGAMENTO INFLUENCIA A CHANCE DE UM CLIENTE CANCELAR O SERVIÇO?
+
+print("\n TABELA CRUZADA: MÉTODO DE PAGAMENTO X CHURN\n")
+#QUANTOS CLIENTES PERMANECERAM E QUANTOS CANCELARAM PARA CADA METODO DE PAGAMENTO?
+tabela_pagamento_churn = pd.crosstab(
+    df["Payment_Method"],
+    df["Churned"]
+)
+
+# Renomeando as colunas
+
+tabela_pagamento_churn.columns = [
+    "Permaneceu",
+    "Cancelou"
+]
+
+print(tabela_pagamento_churn)
+print("\n PERCENTUAL DE CHURN POR MÉTODO DE PAGAMENTO:\n")
+
+percentual_pagamento_churn = pd.crosstab(
+    df["Payment_Method"],
+    df["Churned"],
+    normalize="index"
+) * 100
+
+# Renomeando as colunas
+percentual_pagamento_churn.columns = [
+    "Permaneceu",
+    "Cancelou"
+]
+
+print(percentual_pagamento_churn.round(2))
+print("\n INTERPRETAÇÃO ESTATISTICA:\n")
+print("A analise indica que o metodo de pagamento apresenta pouca influencia sobre o comportamento de churn dos clientes. Os tres metodos analisados apresentaram taxas de cancelamento bastante semelhantes,variando entre aproximadamente 44% e 45%. A diferença observada foi de cerca de 1 ponto percentual, indicando que a forma de pagamento nao representa um fator relevante para explicar o cancelamento do serviço nesta base de dados.\n  ")
+#CONSTRUCAO DO GRAFICO BIVARIADO 
+#EXISTE ALGUMA REFERENCIA RELEVANTE ENTRE OS METODOS DE PAGAMENTOS?
+plt.figure(figsize=(8,5))
+
+ax = percentual_pagamento_churn.plot(
+    kind="bar",
+    width=0.7,
+    figsize=(8,5)
+)
+
+# Adicionando os percentuais nas barras
+for container in ax.containers:
+
+    labels = [
+        f"{barra.get_height():.1f}%"
+        for barra in container
+    ]
+
+    ax.bar_label(
+        container,
+        labels=labels,
+        padding=3,
+        fontsize=10
+    )
+
+plt.title(
+    "Churn por método de pagamento"
+)
+
+plt.xlabel(
+    "Método de pagamento"
+)
+
+plt.ylabel(
+    "Percentual (%)"
+)
+
+plt.legend(
+    title="Situação",
+    loc="upper left",
+    bbox_to_anchor=(1.02,1)
+)
+
+plt.tight_layout(rect=[0,0,0.88,1])
+
+plt.savefig(
+    "graficos/grafico_churn_pagamento.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+
+print("\n CONCLUSÃO GERAL DA ANALISE BIVARIADA:\n")
+print("A analise bivariada permitiu identificar quais variaveis apresentaram maior relação com o churn do clientes.Os resultados indicam que a faixa de satisfação e a faixa de gasto mensal foram os fatores que demonstraram maior influencia sobre o cancelamento do serviço.Em contrapartida, tempo de assinatura, regiao e metodo de pagamento apresentaram diferenças pequenas entre os grupos, sugerindo baixa capacidade de explicar o churn nesta base de dados.Esses resultados fornecem direcionamentos importantes para estrategias de retenção de clientes, indicando que ações voltadas para a melhoria da experiencia do usuario e do valor percebido pelo serviço tendem a produzir maior impacto na redução do churn.")
+
+plt.show()
+exit()
 
 
 
