@@ -1099,7 +1099,93 @@ plt.savefig(
 
 
 #CHURN X METODO DE PAGAMENTO
+#O METODO DE PAGAMENTO INFLUENCIA A CHANCE DE UM CLIENTE CANCELAR O SERVIÇO?
 
+print("\n TABELA CRUZADA: MÉTODO DE PAGAMENTO X CHURN\n")
+#QUANTOS CLIENTES PERMANECERAM E QUANTOS CANCELARAM PARA CADA METODO DE PAGAMENTO?
+tabela_pagamento_churn = pd.crosstab(
+    df["Payment_Method"],
+    df["Churned"]
+)
+
+# Renomeando as colunas
+
+tabela_pagamento_churn.columns = [
+    "Permaneceu",
+    "Cancelou"
+]
+
+print(tabela_pagamento_churn)
+print("\n PERCENTUAL DE CHURN POR MÉTODO DE PAGAMENTO:\n")
+
+percentual_pagamento_churn = pd.crosstab(
+    df["Payment_Method"],
+    df["Churned"],
+    normalize="index"
+) * 100
+
+# Renomeando as colunas
+percentual_pagamento_churn.columns = [
+    "Permaneceu",
+    "Cancelou"
+]
+
+print(percentual_pagamento_churn.round(2))
+print("\n INTERPRETAÇÃO ESTATISTICA:\n")
+print("A analise indica que o metodo de pagamento apresenta pouca influencia sobre o comportamento de churn dos clientes. Os tres metodos analisados apresentaram taxas de cancelamento bastante semelhantes,variando entre aproximadamente 44% e 45%. A diferença observada foi de cerca de 1 ponto percentual, indicando que a forma de pagamento nao representa um fator relevante para explicar o cancelamento do serviço nesta base de dados.\n  ")
+#CONSTRUCAO DO GRAFICO BIVARIADO 
+#EXISTE ALGUMA REFERENCIA RELEVANTE ENTRE OS METODOS DE PAGAMENTOS?
+plt.figure(figsize=(8,5))
+
+ax = percentual_pagamento_churn.plot(
+    kind="bar",
+    width=0.7,
+    figsize=(8,5)
+)
+
+# Adicionando os percentuais nas barras
+for container in ax.containers:
+
+    labels = [
+        f"{barra.get_height():.1f}%"
+        for barra in container
+    ]
+
+    ax.bar_label(
+        container,
+        labels=labels,
+        padding=3,
+        fontsize=10
+    )
+
+plt.title(
+    "Churn por método de pagamento"
+)
+
+plt.xlabel(
+    "Método de pagamento"
+)
+
+plt.ylabel(
+    "Percentual (%)"
+)
+
+plt.legend(
+    title="Situação",
+    loc="upper left",
+    bbox_to_anchor=(1.02,1)
+)
+
+plt.tight_layout(rect=[0,0,0.88,1])
+
+plt.savefig(
+    "graficos/grafico_churn_pagamento.png",
+    dpi=300,
+    bbox_inches="tight"
+)
+
+print("\n CONCLUSÃO GERAL DA ANALISE BIVARIADA:\n")
+print("A analise bivariada permitiu identificar quais variaveis apresentaram maior relação com o churn do clientes.Os resultados indicam que a faixa de satisfação e a faixa de gasto mensal foram os fatores que demonstraram maior influencia sobre o cancelamento do serviço.Em contrapartida, tempo de assinatura, regiao e metodo de pagamento apresentaram diferenças pequenas entre os grupos, sugerindo baixa capacidade de explicar o churn nesta base de dados.Esses resultados fornecem direcionamentos importantes para estrategias de retenção de clientes, indicando que ações voltadas para a melhoria da experiencia do usuario e do valor percebido pelo serviço tendem a produzir maior impacto na redução do churn.")
 
 plt.show()
 exit()
